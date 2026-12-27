@@ -139,6 +139,7 @@ export const PROFESSIONAL_INTERESTS = [
   { id: 'regulatory', ar: 'الشؤون التنظيمية والتيقظ الدوائي', en: 'Regulatory Affairs & Pharmacovigilance' },
   { id: 'quality', ar: 'ضمان الجودة والتصنيع الجيد (QA/QC)', en: 'Quality Assurance & cGMP (QA/QC)' },
   { id: 'compounding', ar: 'التحضير الصيدلاني والمحاليل المعقمة', en: 'Sterile & Non-Sterile Compounding' },
+  { id: 'cosmetics', ar: 'مستحضرات التجميل', en: 'Cosmetics' },
 ];
 
 export const JORDANIAN_UNIVERSITIES = [

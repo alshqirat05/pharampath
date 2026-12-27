@@ -32,7 +32,7 @@ EXCEPTION
 END $$;
 
 DO $$ BEGIN
-  CREATE TYPE focus_area_enum AS ENUM ('counseling', 'clinical', 'regulatory', 'quality', 'compounding');
+  CREATE TYPE focus_area_enum AS ENUM ('counseling', 'clinical', 'regulatory', 'quality', 'compounding', 'cosmetics');
 EXCEPTION
   WHEN duplicate_object THEN null;
 END $$;

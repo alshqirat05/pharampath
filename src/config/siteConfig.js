@@ -15,6 +15,7 @@ export const siteConfig = {
   navLinks: [
     { labelKey: 'nav.home', href: '/' },
     { labelKey: 'nav.opportunities', href: '/opportunities' },
+    { labelKey: 'nav.facilities', href: '/facilities' },
     { labelKey: 'nav.references', href: '/references' },
     { labelKey: 'nav.about', href: '/about' },
   ],

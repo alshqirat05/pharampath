@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const SectorEnum = z.enum(['community', 'hospital', 'company', 'factory']);
 export const CityEnum = z.enum(['amman', 'irbid', 'zarqa', 'salt', 'aqaba', 'madaba']);
 export const ShiftTypeEnum = z.enum(['morning', 'evening', 'flexible']);
-export const FocusAreaEnum = z.enum(['counseling', 'clinical', 'regulatory', 'quality', 'compounding']);
+export const FocusAreaEnum = z.enum(['counseling', 'clinical', 'regulatory', 'quality', 'compounding', 'cosmetics']);
 export const OpportunityStatusEnum = z.enum(['active', 'archived', 'deleted']);
 
 /**

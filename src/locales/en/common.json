@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "opportunities": "Opportunities",
+    "facilities": "Training Facilities",
     "assistant": "Drug Assistant",
     "references": "References",
     "about": "About",
@@ -309,5 +310,145 @@
     "errStartDate": "Start date must be at least 2 weeks from today.",
     "errEndDate": "End date must be at least 2 months after the start date.",
     "errSchedule": "Please enter a schedule and working hours."
+  },
+  "facilitiesPage": {
+    "badge": "Training Environments",
+    "title": "Pharmacy Training Facilities",
+    "intro": "Explore five core pharmaceutical training settings and what you will practice in each.",
+    "roleTitle": "Role",
+    "activitiesTitle": "Key Activities",
+    "skillsTitle": "Skills Developed",
+    "dayTitle": "Typical Training Day",
+    "whyTitle": "Best For",
+    "exploreBtn": "View Opportunities",
+    "noteTitle": "Important Note",
+    "noteText": "Activities vary by facility and department. Students perform tasks only under qualified supervision.",
+    "items": [
+      {
+        "id": "community",
+        "sectorId": "community",
+        "number": "01",
+        "shortTitle": "Community Pharmacies",
+        "title": "Community Pharmacies",
+        "image": "/images/facilities/community-pharmacy.png",
+        "role": "Direct patient-facing pharmaceutical care: dispensing prescriptions, advising on OTC products, and promoting safe medication use.",
+        "activities": [
+          "Prescription interpretation & dispensing",
+          "Patient counseling & side-effect guidance",
+          "OTC product recommendations",
+          "Drug interaction screening",
+          "Inventory & expiry monitoring"
+        ],
+        "skills": [
+          "Patient communication",
+          "Prescription accuracy",
+          "OTC & interaction awareness",
+          "Pharmacy inventory management"
+        ],
+        "trainingDay": "Observing prescription processing, organizing stock, reviewing storage, and shadowing patient counseling.",
+        "whyTitle": "Best For",
+        "whyText": "Students aiming to build strong patient communication and front-line dispensing skills."
+      },
+      {
+        "id": "hospital",
+        "sectorId": "hospital",
+        "number": "02",
+        "shortTitle": "Hospital Pharmacies",
+        "title": "Hospital Pharmacies",
+        "image": "/images/facilities/hospital-pharmacy.png",
+        "role": "Inpatient medication management: supplying hospital wards, supporting clinical safety, and collaborating with healthcare teams.",
+        "activities": [
+          "Inpatient medication order processing",
+          "Ward & department drug distribution",
+          "IV preparation & handling basics",
+          "Medication safety & reconciliation",
+          "Hospital documentation systems"
+        ],
+        "skills": [
+          "Hospital medication systems",
+          "Order interpretation & safety",
+          "Inpatient distribution workflow",
+          "Interprofessional communication"
+        ],
+        "trainingDay": "Following medication supply workflows, observing order review, and learning ward distribution and safety protocols.",
+        "whyTitle": "Best For",
+        "whyText": "Students interested in clinical hospital workflows and multidisciplinary patient care."
+      },
+      {
+        "id": "factory",
+        "sectorId": "factory",
+        "number": "03",
+        "shortTitle": "Pharmaceutical Factories",
+        "title": "Pharmaceutical Factories",
+        "image": "/images/facilities/pharmaceutical-factory.png",
+        "role": "Industrial medicine manufacturing: raw material testing, dosage form production, packaging, and quality compliance.",
+        "activities": [
+          "Dosage form production (tablets & capsules)",
+          "Raw material handling & testing",
+          "Quality Control (QC) & Quality Assurance (QA)",
+          "Good Manufacturing Practices (GMP)",
+          "Packaging, labeling & batch documentation"
+        ],
+        "skills": [
+          "Manufacturing stages & equipment",
+          "GMP & quality standards",
+          "QC/QA testing concepts",
+          "Batch documentation"
+        ],
+        "trainingDay": "Touring production zones, observing manufacturing steps, and reviewing batch records under site safety rules.",
+        "whyTitle": "Best For",
+        "whyText": "Students curious about industrial drug production, GMP, and quality systems."
+      },
+      {
+        "id": "company",
+        "sectorId": "company",
+        "number": "04",
+        "shortTitle": "Pharmaceutical Companies",
+        "title": "Pharmaceutical Companies",
+        "image": "/images/facilities/pharmaceutical-company.png",
+        "role": "Non-manufacturing operations covering drug registration, medical affairs, marketing, pharmacovigilance, and supply.",
+        "activities": [
+          "Regulatory Affairs & drug registration",
+          "Medical information & scientific communication",
+          "Pharmacovigilance & drug safety monitoring",
+          "Pharmaceutical marketing & product management",
+          "Distribution & compliance documentation"
+        ],
+        "skills": [
+          "Pharmaceutical business operations",
+          "Drug registration basics",
+          "Scientific communication",
+          "Pharmacovigilance & regulatory awareness"
+        ],
+        "trainingDay": "Department orientation, observing office workflows, and reviewing product, safety, or regulatory files.",
+        "whyTitle": "Best For",
+        "whyText": "Students exploring non-dispensing careers in regulatory, medical, or commercial pharma."
+      },
+      {
+        "id": "warehouse",
+        "sectorId": "warehouse",
+        "number": "05",
+        "shortTitle": "Drug Warehouses",
+        "title": "Drug Warehouses",
+        "image": "/images/facilities/drug-warehouse.png",
+        "role": "Wholesale storage and distribution of medicines under controlled temperature and Good Distribution Practices (GDP).",
+        "activities": [
+          "Cold-chain & temperature monitoring (2–8°C)",
+          "Receiving, inspecting & shelving shipments",
+          "Batch, lot & expiry date tracking",
+          "Order picking & pharmacy supply dispatch",
+          "Good Distribution Practices (GDP) compliance"
+        ],
+        "skills": [
+          "Cold-chain & storage standards",
+          "GDP & supply chain logistics",
+          "Stock rotation (FEFO) & tracking",
+          "Wholesale order accuracy"
+        ],
+        "trainingDay": "Checking temperature logs, verifying incoming stock batches, organizing storage zones, and reviewing dispatch orders.",
+        "whyTitle": "Best For",
+        "whyText": "Students interested in pharmaceutical logistics, cold-chain integrity, and supply management."
+      }
+    ]
   }
 }

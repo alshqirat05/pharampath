@@ -23,7 +23,7 @@ export interface OpportunityEntity {
   availableSeats: number;
   totalSeats: number;
   shiftType: 'morning' | 'evening' | 'flexible';
-  focusArea: 'counseling' | 'clinical' | 'regulatory' | 'quality' | 'compounding';
+  focusArea: 'counseling' | 'clinical' | 'regulatory' | 'quality' | 'compounding' | 'cosmetics';
   scheduleAndHours: string;
   scheduleAndHoursEn?: string;
   startDate: string;

@@ -24,8 +24,8 @@ function getInitialMessage(lang) {
     role: 'assistant',
     content:
       lang === 'en'
-        ? 'Hello! I am your Educational Drug Information Assistant. Pick a suggested question below or type your pharmacology question for a clear explanation and clinical references.'
-        : 'أهلاً بك في المساعد التعليمي للمعلومات الدوائية. اختر سؤالاً مقترحاً بالأسفل أو اكتب سؤالك الدوائي للحصول على شرح مبسط مع المراجع الرسمية.',
+        ? 'Hello! I am your Caspy Educational Drug Information Assistant. Pick a suggested question below or type your pharmacology question for a clear explanation and clinical references.'
+        : 'أهلاً بك انا كاسبي المساعد التعليمي للمعلومات الدوائية. اختر سؤالاً مقترحاً بالأسفل أو اكتب سؤالك الدوائي للحصول على شرح مبسط مع المراجع الرسمية.',
     references: [
       { title: 'DailyMed (NIH)', url: 'https://dailymed.nlm.nih.gov/dailymed/' },
       { title: 'JFDA (الأردن)', url: 'https://www.jfda.jo/' },
@@ -84,17 +84,26 @@ export default function AssistantChatPanel({ variant = 'widget', onClose }) {
       const response = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: trimmed, language: lang }),
+        body: JSON.stringify({ prompt: trimmed, language: lang }),
       });
       const data = await response.json();
+      const rawReply =
+        typeof data.reply === 'string'
+          ? data.reply
+          : data.reply?.[lang] || data.reply?.ar || data.reply?.en;
+      const fallbackError =
+        lang === 'en'
+          ? 'Unable to process your question right now.'
+          : 'تعذر معالجة سؤالك حالياً.';
+
       counterRef.current += 1;
       setChatMessages((prev) => [
         ...prev,
         {
           id: `a-${counterRef.current}`,
           role: 'assistant',
-          content: data.reply || '—',
-          references: data.references || [],
+          content: response.ok ? rawReply || fallbackError : data.error || fallbackError,
+          references: Array.isArray(data.references) ? data.references : [],
         },
       ]);
     } catch {
@@ -118,15 +127,13 @@ export default function AssistantChatPanel({ variant = 'widget', onClose }) {
 
   return (
     <div
-      className={`border border-[#99dcd2] dark:border-[#1e403a] bg-white dark:bg-[#0b1e1b] overflow-hidden flex flex-col ${
-        isWidget ? 'h-full rounded-3xl shadow-2xl shadow-[#00211c]/20' : 'rounded-2xl shadow-xs'
-      }`}
+      className={`border border-[#99dcd2] dark:border-[#1e403a] bg-white dark:bg-[#0b1e1b] overflow-hidden flex flex-col ${isWidget ? 'h-full rounded-3xl shadow-2xl shadow-[#00211c]/20' : 'rounded-2xl shadow-xs'
+        }`}
     >
       {/* Header */}
       <div
-        className={`bg-[#00211c] dark:bg-[#04120f] text-white flex items-center justify-between gap-2 border-b border-[#004339] shrink-0 ${
-          isWidget ? 'px-4 py-3' : 'px-5 py-4'
-        }`}
+        className={`bg-[#00211c] dark:bg-[#04120f] text-white flex items-center justify-between gap-2 border-b border-[#004339] shrink-0 ${isWidget ? 'px-4 py-3' : 'px-5 py-4'
+          }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-8 h-8 rounded-xl bg-[#a70019] border border-[#c41e37] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -158,11 +165,10 @@ export default function AssistantChatPanel({ variant = 'widget', onClose }) {
             onClick={() => setShowStarters((prev) => !prev)}
             title={t('assistantPage.starterTitle')}
             aria-label={t('assistantPage.starterTitle')}
-            className={`inline-flex items-center justify-center w-8 h-8 rounded-xl transition-colors cursor-pointer ${
-              showStarters
+            className={`inline-flex items-center justify-center w-8 h-8 rounded-xl transition-colors cursor-pointer ${showStarters
                 ? 'bg-[#a70019] text-white'
                 : 'bg-white/10 hover:bg-white/20 text-[#99dcd2] hover:text-white'
-            }`}
+              }`}
           >
             <HelpCircle className="w-3.5 h-3.5" />
           </button>
@@ -194,9 +200,8 @@ export default function AssistantChatPanel({ variant = 'widget', onClose }) {
       {/* Scrollable Chat Messages */}
       <div
         data-lenis-prevent
-        className={`flex-1 min-h-0 overflow-y-auto bg-[#f6fbfa] dark:bg-[#051411] ${
-          isWidget ? 'p-3 space-y-2.5' : 'p-5 space-y-4 min-h-[340px] max-h-[460px]'
-        }`}
+        className={`flex-1 min-h-0 overflow-y-auto bg-[#f6fbfa] dark:bg-[#051411] ${isWidget ? 'p-3 space-y-2.5' : 'p-5 space-y-4 min-h-[340px] max-h-[460px]'
+          }`}
       >
         {messages.map((msg) => {
           const isUser = msg.role === 'user';
@@ -208,21 +213,19 @@ export default function AssistantChatPanel({ variant = 'widget', onClose }) {
               className={`flex items-start gap-2 ${isUser ? 'flex-row-reverse' : ''}`}
             >
               <span
-                className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                  isUser
+                className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${isUser
                     ? 'bg-[#00a78e] text-white'
                     : 'bg-[#fde8eb] dark:bg-[#3d0009]/40 border border-[#f3b8c1] dark:border-[#7a0012]/60 text-[#a70019] dark:text-[#ff6b81]'
-                }`}
+                  }`}
               >
                 {isUser ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
               </span>
 
               <div
-                className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
-                  isUser
+                className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${isUser
                     ? 'bg-[#004339] text-white rounded-se-sm'
                     : 'bg-white dark:bg-[#0b1e1b] border border-[#99dcd2] dark:border-[#1e403a] text-[#00211c] dark:text-[#e8f7f4] rounded-ss-sm'
-                }`}
+                  }`}
               >
                 <p>{msg.content}</p>
                 {msg.references && msg.references.length > 0 && (
