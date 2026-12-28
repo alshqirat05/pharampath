@@ -5,29 +5,29 @@ import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Lock, PlayCircle, CheckCircle2, ArrowLeft, ArrowRight } from 'lucide-react';
 import { QUIZ_STAGES } from '@/data/quizStages';
-import type { QuizOption, QuizStage } from '@/data/quizStages';
+import type { QuizStage } from '@/data/quizStages';
 import { useLanguage } from '@/context/LanguageProvider';
-import { createShuffledOptionsMap } from '@/components/quizzes/quizUtils';
+import { createShuffledOptionIdsMap } from '@/components/quizzes/quizUtils';
 import QuizRunner from '@/components/quizzes/QuizRunner';
 
 export default function QuizzesScreen(): JSX.Element {
   const { t } = useTranslation('common');
-  const { pick, isRTL } = useLanguage();
+  const { isRTL } = useLanguage();
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   const [activeStage, setActiveStage] = useState<QuizStage | null>(null);
-  const [shuffledOptions, setShuffledOptions] = useState<Record<number, QuizOption[]>>({});
+  const [shuffledOptionIds, setShuffledOptionIds] = useState<Record<number, string[]>>({});
 
   const handleOpenStage = useCallback((stage: QuizStage) => {
     if (stage.status !== 'available' || stage.questions.length === 0) return;
-    setShuffledOptions(createShuffledOptionsMap(stage.questions));
+    setShuffledOptionIds(createShuffledOptionIdsMap(stage.questions));
     setActiveStage(stage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleBackToStages = useCallback(() => {
     setActiveStage(null);
-    setShuffledOptions({});
+    setShuffledOptionIds({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -36,7 +36,7 @@ export default function QuizzesScreen(): JSX.Element {
       <div className="min-h-screen bg-[#f6fbfa] dark:bg-[#051411] pb-20 transition-colors">
         <QuizRunner
           stage={activeStage}
-          initialShuffledOptions={shuffledOptions}
+          initialShuffledOptionIds={shuffledOptionIds}
           onBackToStages={handleBackToStages}
         />
       </div>
@@ -88,7 +88,7 @@ export default function QuizzesScreen(): JSX.Element {
                     </div>
 
                     <h2 className="font-display font-bold text-base sm:text-lg text-[#00211c]/80 dark:text-white/80 leading-snug">
-                      {pick(stage.title)}
+                      {t(stage.titleKey)}
                     </h2>
                   </div>
 
@@ -118,7 +118,7 @@ export default function QuizzesScreen(): JSX.Element {
                   </div>
 
                   <h2 className="font-display font-bold text-base sm:text-lg text-[#00211c] dark:text-white leading-snug">
-                    {pick(stage.title)}
+                    {t(stage.titleKey)}
                   </h2>
 
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#008672] dark:text-[#33b9a5]">

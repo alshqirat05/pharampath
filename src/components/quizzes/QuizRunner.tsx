@@ -4,40 +4,48 @@ import type { JSX } from 'react';
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, ArrowLeft, ArrowRight } from 'lucide-react';
-import type { QuizOption, QuizStage } from '@/data/quizStages';
+import type { QuizOption, QuizQuestion, QuizStage } from '@/data/quizStages';
 import { useLanguage } from '@/context/LanguageProvider';
 import {
   QUESTIONS_PER_PAGE,
-  createShuffledOptionsMap,
+  createShuffledOptionIdsMap,
 } from '@/components/quizzes/quizUtils';
 import QuizQuestionCard from '@/components/quizzes/QuizQuestionCard';
 import QuizResultsCard from '@/components/quizzes/QuizResultsCard';
 
 interface QuizRunnerProps {
   stage: QuizStage;
-  initialShuffledOptions: Record<number, QuizOption[]>;
+  initialShuffledOptionIds: Record<number, string[]>;
   onBackToStages: () => void;
 }
 
 export default function QuizRunner({
   stage,
-  initialShuffledOptions,
+  initialShuffledOptionIds,
   onBackToStages,
 }: QuizRunnerProps): JSX.Element {
   const { t } = useTranslation('common');
-  const { isRTL, pick } = useLanguage();
+  const { t: tQuiz } = useTranslation('quiz');
+  const { isRTL, language } = useLanguage();
   const BackArrowIcon = isRTL ? ArrowRight : ArrowLeft;
   const NextArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
-  const [shuffledOptions, setShuffledOptions] = useState<Record<number, QuizOption[]>>(
-    initialShuffledOptions
+  const [shuffledOptionIds, setShuffledOptionIds] = useState<Record<number, string[]>>(
+    initialShuffledOptionIds
   );
   const [currentGroupIndex, setCurrentGroupIndex] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [checkedGroups, setCheckedGroups] = useState<Record<number, boolean>>({});
   const [showResults, setShowResults] = useState<boolean>(false);
 
-  const questions = stage.questions;
+  const questions: QuizQuestion[] = useMemo(() => {
+    const localized = tQuiz('questions', { returnObjects: true });
+    if (Array.isArray(localized) && localized.length === stage.questions.length) {
+      return localized as QuizQuestion[];
+    }
+    return stage.questions;
+  }, [tQuiz, stage.questions]);
+
   const totalQuestions = questions.length;
   const totalGroups = Math.ceil(totalQuestions / QUESTIONS_PER_PAGE);
 
@@ -75,7 +83,7 @@ export default function QuizRunner({
   }, [currentGroupIndex, totalGroups]);
 
   const handleRetry = useCallback(() => {
-    setShuffledOptions(createShuffledOptionsMap(questions));
+    setShuffledOptionIds(createShuffledOptionIdsMap(questions));
     setCurrentGroupIndex(0);
     setSelectedAnswers({});
     setCheckedGroups({});
@@ -131,7 +139,7 @@ export default function QuizRunner({
 
         <div>
           <h1 className="font-display font-bold text-lg sm:text-xl text-[#00211c] dark:text-white">
-            {t('quizzesPage.stageLabel')} {stage.stageNumber}: {pick(stage.title)}
+            {t('quizzesPage.stageLabel')} {stage.stageNumber}: {t(stage.titleKey)}
           </h1>
           <p className="text-xs text-[#004339]/75 dark:text-[#99dcd2]/75 mt-1">
             {t('quizzesPage.questionProgress', {
@@ -150,19 +158,29 @@ export default function QuizRunner({
         </div>
       </div>
 
-      <div dir="rtl" lang="ar" className="space-y-5 text-right">
-        {currentQuestions.map((q, qIdx) => (
-          <QuizQuestionCard
-            key={q.id}
-            question={q}
-            globalIndex={startNum + qIdx}
-            totalQuestions={totalQuestions}
-            options={shuffledOptions[q.id] ?? q.options}
-            selectedOptionId={selectedAnswers[q.id]}
-            isChecked={isCurrentGroupChecked}
-            onSelectOption={handleSelectOption}
-          />
-        ))}
+      <div dir={isRTL ? 'rtl' : 'ltr'} lang={language} className="space-y-5">
+        {currentQuestions.map((q, qIdx) => {
+          const orderedIds = shuffledOptionIds[q.id];
+          const orderedOptions: QuizOption[] = orderedIds
+            ? orderedIds
+                .map((id) => q.options.find((o) => o.id === id))
+                .filter((o): o is QuizOption => o !== undefined)
+            : q.options;
+
+          return (
+            <QuizQuestionCard
+              key={q.id}
+              question={q}
+              globalIndex={startNum + qIdx}
+              totalQuestions={totalQuestions}
+              options={orderedOptions}
+              selectedOptionId={selectedAnswers[q.id]}
+              isChecked={isCurrentGroupChecked}
+              isRTL={isRTL}
+              onSelectOption={handleSelectOption}
+            />
+          );
+        })}
       </div>
 
       <div className="rounded-2xl bg-white dark:bg-[#0b1e1b] border border-[#99dcd2] dark:border-[#1e403a] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-2xs">

@@ -3,10 +3,12 @@ import { initReactI18next } from 'react-i18next';
 
 import arCommon from '../locales/ar/common.json';
 import enCommon from '../locales/en/common.json';
+import arOtcQuiz from '../data/otcQuizData.json';
+import enOtcQuiz from '../data/otcQuizData.en.json';
 
 const resources = {
-  ar: { common: arCommon },
-  en: { common: enCommon },
+  ar: { common: arCommon, quiz: { questions: arOtcQuiz } },
+  en: { common: enCommon, quiz: { questions: enOtcQuiz } },
 };
 
 i18n
@@ -16,7 +18,7 @@ i18n
     lng: 'ar',
     fallbackLng: 'en',
     defaultNS: 'common',
-    ns: ['common'],
+    ns: ['common', 'quiz'],
     interpolation: {
       escapeValue: false,
     },

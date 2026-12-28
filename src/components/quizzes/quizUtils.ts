@@ -1,10 +1,11 @@
-import type { QuizOption, QuizQuestion } from '@/data/quizStages';
+import type { QuizQuestion } from '@/data/quizStages';
 
 export const QUESTIONS_PER_PAGE = 5;
 export const ARABIC_OPTION_LETTERS: readonly string[] = ['أ', 'ب', 'ج', 'د'];
+export const ENGLISH_OPTION_LETTERS: readonly string[] = ['A', 'B', 'C', 'D'];
 
-export function shuffleOptions(options: readonly QuizOption[]): QuizOption[] {
-  const copy = [...options];
+export function shuffleIds(ids: readonly string[]): string[] {
+  const copy = [...ids];
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
     const temp = copy[i];
@@ -14,12 +15,12 @@ export function shuffleOptions(options: readonly QuizOption[]): QuizOption[] {
   return copy;
 }
 
-export function createShuffledOptionsMap(
+export function createShuffledOptionIdsMap(
   questions: readonly QuizQuestion[]
-): Record<number, QuizOption[]> {
-  const map: Record<number, QuizOption[]> = {};
+): Record<number, string[]> {
+  const map: Record<number, string[]> = {};
   for (const q of questions) {
-    map[q.id] = shuffleOptions(q.options);
+    map[q.id] = shuffleIds(q.options.map((opt) => opt.id));
   }
   return map;
 }

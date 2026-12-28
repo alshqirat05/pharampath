@@ -4,7 +4,10 @@ import type { JSX } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, XCircle, BookOpen } from 'lucide-react';
 import type { QuizOption, QuizQuestion } from '@/data/quizStages';
-import { ARABIC_OPTION_LETTERS } from '@/components/quizzes/quizUtils';
+import {
+  ARABIC_OPTION_LETTERS,
+  ENGLISH_OPTION_LETTERS,
+} from '@/components/quizzes/quizUtils';
 
 interface QuizQuestionCardProps {
   question: QuizQuestion;
@@ -13,6 +16,7 @@ interface QuizQuestionCardProps {
   options: readonly QuizOption[];
   selectedOptionId: string | undefined;
   isChecked: boolean;
+  isRTL: boolean;
   onSelectOption: (questionId: number, optionId: string) => void;
 }
 
@@ -23,10 +27,12 @@ export default function QuizQuestionCard({
   options,
   selectedOptionId,
   isChecked,
+  isRTL,
   onSelectOption,
 }: QuizQuestionCardProps): JSX.Element {
   const { t } = useTranslation('common');
   const isCorrect = selectedOptionId === question.correctOptionId;
+  const letters = isRTL ? ARABIC_OPTION_LETTERS : ENGLISH_OPTION_LETTERS;
 
   return (
     <article className="rounded-2xl bg-white dark:bg-[#0b1e1b] border border-[#99dcd2] dark:border-[#1e403a] p-5 sm:p-6 shadow-2xs space-y-4">
@@ -45,7 +51,7 @@ export default function QuizQuestionCard({
 
       <div className="space-y-2.5">
         {options.map((opt, optIdx) => {
-          const letter = ARABIC_OPTION_LETTERS[optIdx] ?? String(optIdx + 1);
+          const letter = letters[optIdx] ?? String(optIdx + 1);
           const isSelected = selectedOptionId === opt.id;
           const isCorrectOption = opt.id === question.correctOptionId;
 
@@ -80,7 +86,7 @@ export default function QuizQuestionCard({
               disabled={isChecked}
               onClick={() => onSelectOption(question.id, opt.id)}
               aria-pressed={isSelected}
-              className={`w-full text-right rounded-xl border p-3.5 sm:p-4 transition-all flex items-center justify-between gap-3 ${containerClasses} ${
+              className={`w-full text-start rounded-xl border p-3.5 sm:p-4 transition-all flex items-center justify-between gap-3 ${containerClasses} ${
                 isChecked ? 'cursor-default' : 'cursor-pointer'
               }`}
             >

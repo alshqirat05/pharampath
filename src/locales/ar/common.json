@@ -172,7 +172,14 @@
     "resultsSubtitle": "أكملت جميع أسئلة المرحلة الثانية بنجاح.",
     "scoreLabel": "النتيجة",
     "percentageLabel": "النسبة المئوية",
-    "retryQuiz": "إعادة المحاولة"
+    "retryQuiz": "إعادة المحاولة",
+    "stages": {
+      "1": "Prescription Reading & Compounding",
+      "2": "OTC Medications & Minor Ailments",
+      "3": "المرحلة الثالثة",
+      "4": "المرحلة الرابعة",
+      "5": "المرحلة الخامسة"
+    }
   },
   "aboutPage": {
     "badge": "هوية المنصة ورؤيتها",
@@ -239,6 +246,15 @@
       "browse": "تصفح الفرص",
       "edit": "تعديل البيانات",
       "logout": "تسجيل الخروج"
+    },
+    "trainingGuide": {
+      "badge": "دليل التدريب الصيدلاني",
+      "cardTitle": "كيف تبدأ تدريبك؟",
+      "cardDesc": "نصائح وخطة لأول 8 أسابيع",
+      "openBtn": "افتح دليل التدريب",
+      "backToDashboard": "العودة للوحة التحكم",
+      "tocTitle": "فهرس الأقسام",
+      "loading": "جاري التحقق وتحميل دليل التدريب..."
     },
     "stats": {
       "remaining": "الأيام المتبقية",

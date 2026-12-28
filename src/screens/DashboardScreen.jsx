@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardHeader from '@/components/dashboard/DashboardHeader';
+import TrainingGuideCard from '@/components/dashboard/TrainingGuideCard';
 import DashboardStats from '@/components/dashboard/DashboardStats';
 import TrainingCountdownSection from '@/components/dashboard/TrainingCountdownSection';
 import AcceptedPharmacySection from '@/components/dashboard/AcceptedPharmacySection';
@@ -70,6 +71,9 @@ export default function DashboardScreen() {
           profile={safeProfile}
           onEditProfile={handleEditProfile}
         />
+
+        {/* Training Guide Entry Card */}
+        <TrainingGuideCard />
 
         {/* 4-Metric Summary Strip */}
         <DashboardStats

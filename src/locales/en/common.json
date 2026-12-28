@@ -172,7 +172,14 @@
     "resultsSubtitle": "You have completed all Stage 2 questions.",
     "scoreLabel": "Score",
     "percentageLabel": "Percentage",
-    "retryQuiz": "Retry Quiz"
+    "retryQuiz": "Retry Quiz",
+    "stages": {
+      "1": "Prescription Reading & Compounding",
+      "2": "OTC Medications & Minor Ailments",
+      "3": "Stage 3",
+      "4": "Stage 4",
+      "5": "Stage 5"
+    }
   },
   "aboutPage": {
     "badge": "Platform Identity & Vision",
@@ -239,6 +246,15 @@
       "browse": "Browse opportunities",
       "edit": "Edit profile",
       "logout": "Sign out"
+    },
+    "trainingGuide": {
+      "badge": "Pharmacy Training Guide",
+      "cardTitle": "How to start your training",
+      "cardDesc": "Tips and an 8-week plan",
+      "openBtn": "Open training guide",
+      "backToDashboard": "Back to Dashboard",
+      "tocTitle": "Table of Contents",
+      "loading": "Verifying access and loading training guide..."
     },
     "stats": {
       "remaining": "Days remaining",

@@ -19,10 +19,7 @@ export type QuizStageStatus = 'available' | 'unavailable' | 'coming_soon';
 export interface QuizStage {
   id: number;
   stageNumber: number;
-  title: {
-    ar: string;
-    en: string;
-  };
+  titleKey: string;
   status: QuizStageStatus;
   questions: QuizQuestion[];
 }
@@ -33,50 +30,35 @@ export const QUIZ_STAGES: QuizStage[] = [
   {
     id: 1,
     stageNumber: 1,
-    title: {
-      ar: 'Prescription Reading & Compounding',
-      en: 'Prescription Reading & Compounding',
-    },
+    titleKey: 'quizzesPage.stages.1',
     status: 'unavailable',
     questions: [],
   },
   {
     id: 2,
     stageNumber: 2,
-    title: {
-      ar: 'OTC Medications & Minor Ailments',
-      en: 'OTC Medications & Minor Ailments',
-    },
+    titleKey: 'quizzesPage.stages.2',
     status: 'available',
     questions: otcQuestions,
   },
   {
     id: 3,
     stageNumber: 3,
-    title: {
-      ar: 'المرحلة الثالثة',
-      en: 'Stage 3',
-    },
+    titleKey: 'quizzesPage.stages.3',
     status: 'coming_soon',
     questions: [],
   },
   {
     id: 4,
     stageNumber: 4,
-    title: {
-      ar: 'المرحلة الرابعة',
-      en: 'Stage 4',
-    },
+    titleKey: 'quizzesPage.stages.4',
     status: 'coming_soon',
     questions: [],
   },
   {
     id: 5,
     stageNumber: 5,
-    title: {
-      ar: 'المرحلة الخامسة',
-      en: 'Stage 5',
-    },
+    titleKey: 'quizzesPage.stages.5',
     status: 'coming_soon',
     questions: [],
   },

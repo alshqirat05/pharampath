@@ -79,7 +79,7 @@ export default function RegisterScreen() {
         fullName,
         email,
         city,
-        sector,
+        ...(role === 'student' ? { sector } : {}),
         role,
       });
       setUserRegistered(true);
@@ -254,8 +254,8 @@ export default function RegisterScreen() {
                   onChange={(e) => setEmail(e.target.value)}
                 />
 
-                {/* City & Sector Selects */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {/* City & Sector Selects (Sector only for students) */}
+                <div className={`grid grid-cols-1 gap-3.5 ${role === 'student' ? 'sm:grid-cols-2' : ''}`}>
                   <label className="block">
                     <span className="block text-xs font-semibold text-[#004339] dark:text-[#ccede8] mb-1.5">
                       {t('authPages.cityLabel')}
@@ -273,22 +273,24 @@ export default function RegisterScreen() {
                     </select>
                   </label>
 
-                  <label className="block">
-                    <span className="block text-xs font-semibold text-[#004339] dark:text-[#ccede8] mb-1.5">
-                      {t('authPages.sectorLabel')}
-                    </span>
-                    <select
-                      value={sector}
-                      onChange={(e) => setSector(e.target.value)}
-                      className="w-full rounded-2xl border border-[#99dcd2] dark:border-[#1e403a] bg-[#ccede8]/25 dark:bg-[#0b1e1b] px-4 py-2.5 text-sm text-[#00211c] dark:text-white focus:border-[#00a78e] focus:bg-white dark:focus:bg-[#061a16] focus:outline-none transition-colors"
-                    >
-                      {SECTORS.map((s) => (
-                        <option key={s.id} value={s.id} className="dark:bg-[#0b1e1b]">
-                          {pick(s.label)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  {role === 'student' && (
+                    <label className="block">
+                      <span className="block text-xs font-semibold text-[#004339] dark:text-[#ccede8] mb-1.5">
+                        {t('authPages.sectorLabel')}
+                      </span>
+                      <select
+                        value={sector}
+                        onChange={(e) => setSector(e.target.value)}
+                        className="w-full rounded-2xl border border-[#99dcd2] dark:border-[#1e403a] bg-[#ccede8]/25 dark:bg-[#0b1e1b] px-4 py-2.5 text-sm text-[#00211c] dark:text-white focus:border-[#00a78e] focus:bg-white dark:focus:bg-[#061a16] focus:outline-none transition-colors"
+                      >
+                        {SECTORS.map((s) => (
+                          <option key={s.id} value={s.id} className="dark:bg-[#0b1e1b]">
+                            {pick(s.label)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
                 </div>
 
                 {/* Password Field */}

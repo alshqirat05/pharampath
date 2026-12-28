@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "category": "Respiratory System & Allergies",
+    "question": "A patient asks for a cold and nasal congestion medication (e.g., Congestal or Panadol Cold & Flu). What is the FIRST question you should ask?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Do you suffer from constipation?"
+      },
+      {
+        "id": "b",
+        "text": "Do you have high blood pressure (hypertension)?"
+      },
+      {
+        "id": "c",
+        "text": "Are you taking iron supplements?"
+      },
+      {
+        "id": "d",
+        "text": "Have you weighed yourself recently?"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Oral decongestants (such as Pseudoephedrine and Phenylephrine) cause vasoconstriction and can elevate blood pressure."
+  },
+  {
+    "id": 2,
+    "category": "Respiratory System & Allergies",
+    "question": "What is the key practical difference between 1st-generation (e.g., Chlorpheniramine) and 2nd-generation (e.g., Cetirizine/Loratadine) antihistamines?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1st-generation is prescription-only while 2nd-generation is OTC"
+      },
+      {
+        "id": "b",
+        "text": "1st-generation causes marked drowsiness, whereas 2nd-generation is less sedating and usually dosed once daily"
+      },
+      {
+        "id": "c",
+        "text": "2nd-generation is only used for the common cold, not allergies"
+      },
+      {
+        "id": "d",
+        "text": "There is no practical difference between the two generations"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "1st-generation antihistamines easily cross the blood-brain barrier and cause sedation (caution patients who drive)."
+  },
+  {
+    "id": 3,
+    "category": "Respiratory System & Allergies",
+    "question": "A patient presents with a productive (wet) cough with phlegm. Which of the following is the most appropriate choice to dispense?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cough suppressant such as Dextromethorphan"
+      },
+      {
+        "id": "b",
+        "text": "A mucolytic or expectorant such as Ambroxol, Bromhexine, or Guaifenesin"
+      },
+      {
+        "id": "c",
+        "text": "An OTC antibiotic"
+      },
+      {
+        "id": "d",
+        "text": "A nasal decongestant spray"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Cough suppressants should be avoided in productive coughs because they trap mucus in the lungs and increase infection risk."
+  },
+  {
+    "id": 4,
+    "category": "Respiratory System & Allergies",
+    "question": "What is the maximum recommended duration for using topical nasal decongestant sprays (e.g., Otrivin - Xylometazoline)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 day only"
+      },
+      {
+        "id": "b",
+        "text": "3 to 5 consecutive days"
+      },
+      {
+        "id": "c",
+        "text": "2 consecutive weeks"
+      },
+      {
+        "id": "d",
+        "text": "Safe for continuous daily use"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Using them for longer than 3–5 days can lead to rebound congestion (rhinitis medicamentosa)."
+  },
+  {
+    "id": 5,
+    "category": "Gastrointestinal System",
+    "question": "A pregnant patient in her first trimester is experiencing heartburn. Which OTC option is considered the safest first-line choice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Simple antacids containing calcium carbonate or alginates (e.g., Gaviscon or Rennie)"
+      },
+      {
+        "id": "b",
+        "text": "NSAIDs such as Ibuprofen"
+      },
+      {
+        "id": "c",
+        "text": "Medications containing bismuth subsalicylate"
+      },
+      {
+        "id": "d",
+        "text": "Avoid all treatments entirely until delivery"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Calcium- and alginate-based antacids form a protective barrier and are considered safe during pregnancy."
+  },
+  {
+    "id": 6,
+    "category": "Gastrointestinal System",
+    "question": "What is the golden counseling tip when dispensing antacids containing aluminum and magnesium (e.g., Maalox) alongside other medications?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Take them at the exact same time as other drugs to boost absorption"
+      },
+      {
+        "id": "b",
+        "text": "Separate them from other medications (especially antibiotics, iron, and thyroid meds) by at least 2 hours"
+      },
+      {
+        "id": "c",
+        "text": "Take them only once a week"
+      },
+      {
+        "id": "d",
+        "text": "Always dissolve them in milk"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Aluminum and magnesium salts chelate/bind other drugs in the GI tract and significantly reduce their absorption."
+  },
+  {
+    "id": 7,
+    "category": "Gastrointestinal System",
+    "question": "When is it CONTRAINDICATED to dispense Loperamide (e.g., Imodium) for diarrhea?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the diarrhea is mild and watery"
+      },
+      {
+        "id": "b",
+        "text": "In the presence of bloody stools or high fever"
+      },
+      {
+        "id": "c",
+        "text": "For adult travelers"
+      },
+      {
+        "id": "d",
+        "text": "When diarrhea started less than 12 hours ago"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Slowing gut motility can trap invasive bacteria and toxins inside the intestines, worsening the infection."
+  },
+  {
+    "id": 8,
+    "category": "Gastrointestinal System",
+    "question": "What essential supportive therapy should you never forget to recommend for diarrhea, especially in children?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Multivitamins"
+      },
+      {
+        "id": "b",
+        "text": "Oral Rehydration Salts (ORS) to replace fluids and electrolytes"
+      },
+      {
+        "id": "c",
+        "text": "Heavily sweetened fruit juices"
+      },
+      {
+        "id": "d",
+        "text": "Cough suppressants"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The biggest risk of diarrhea in children is dehydration, and ORS accurately restores water and electrolytes."
+  },
+  {
+    "id": 9,
+    "category": "Analgesics & Antipyretics",
+    "question": "What is the maximum safe daily dose of Paracetamol (Acetaminophen) for a healthy adult?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2 grams (four 500 mg tablets)"
+      },
+      {
+        "id": "b",
+        "text": "4 grams (eight 500 mg tablets)"
+      },
+      {
+        "id": "c",
+        "text": "6 grams (twelve 500 mg tablets)"
+      },
+      {
+        "id": "d",
+        "text": "1 gram only"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Exceeding 4 g/day risks severe hepatotoxicity (liver damage); remind patients to check combination cold/flu products."
+  },
+  {
+    "id": 10,
+    "category": "Analgesics & Antipyretics",
+    "question": "Which analgesic is the safest option for a patient with a history of peptic ulcers, asthma, or kidney disease?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ibuprofen (Brufen)"
+      },
+      {
+        "id": "b",
+        "text": "Diclofenac (Cataflam)"
+      },
+      {
+        "id": "c",
+        "text": "Paracetamol"
+      },
+      {
+        "id": "d",
+        "text": "High-dose Aspirin"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "NSAIDs can irritate the gastric mucosa, impair renal function, and trigger asthma exacerbations."
+  },
+  {
+    "id": 11,
+    "category": "Analgesics & Antipyretics",
+    "question": "What is the most important counseling point when dispensing oral NSAIDs (e.g., Brufen or Cataflam)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Take on an empty stomach for faster absorption"
+      },
+      {
+        "id": "b",
+        "text": "Take immediately after food to minimize stomach irritation"
+      },
+      {
+        "id": "c",
+        "text": "Chew the tablets thoroughly before swallowing"
+      },
+      {
+        "id": "d",
+        "text": "Always take with a cup of coffee"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Taking NSAIDs with or after meals helps protect the stomach lining from irritation and ulceration."
+  },
+  {
+    "id": 12,
+    "category": "Analgesics & Antipyretics",
+    "question": "Why is Aspirin contraindicated in a 6-year-old child with a fever caused by a viral infection (e.g., flu or chickenpox)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It does not reduce fever in children"
+      },
+      {
+        "id": "b",
+        "text": "To avoid the risk of Reye's Syndrome, a rare but serious condition"
+      },
+      {
+        "id": "c",
+        "text": "It causes severe hair loss"
+      },
+      {
+        "id": "d",
+        "text": "It causes excessive drowsiness"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Aspirin use during viral illnesses in children and teenagers is linked to Reye's syndrome (acute liver and brain damage)."
+  },
+  {
+    "id": 13,
+    "category": "Dermatology, Ophthalmology & Topical Use",
+    "question": "What is the appropriate advice when dispensing a mild topical corticosteroid (e.g., Hydrocortisone) for facial itching?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply a thick layer for a full month"
+      },
+      {
+        "id": "b",
+        "text": "Apply a thin layer for a very short duration (usually no more than a week) and avoid applying to fungal or bacterial infections"
+      },
+      {
+        "id": "c",
+        "text": "Always mix it with an antifungal cream as a precaution"
+      },
+      {
+        "id": "d",
+        "text": "Apply it directly inside the eye if itching occurs"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Topical steroids suppress local immunity (worsening infections) and can cause skin thinning with prolonged use."
+  },
+  {
+    "id": 14,
+    "category": "Dermatology, Ophthalmology & Topical Use",
+    "question": "A patient presents with a minor first-degree burn from hot water. What is the correct first-aid advice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply toothpaste or butter immediately"
+      },
+      {
+        "id": "b",
+        "text": "Cool the burn under lukewarm/cool running water for 10–15 minutes, then apply a burn/moisturizing ointment (e.g., Mebo or Bepanthen)"
+      },
+      {
+        "id": "c",
+        "text": "Place ice cubes directly on the burn"
+      },
+      {
+        "id": "d",
+        "text": "Wrap tightly with a rough, dry cloth"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Running water safely dissipates heat; ice damages tissue, while toothpaste traps heat and increases infection risk."
+  },
+  {
+    "id": 15,
+    "category": "Dermatology, Ophthalmology & Topical Use",
+    "question": "What is the primary difference between lubricating eye drops (Artificial Tears) and redness-relieving drops (e.g., Visine)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Redness relievers are safe for continuous daily use, while artificial tears are limited to 2 days"
+      },
+      {
+        "id": "b",
+        "text": "Artificial tears are safe for frequent daily use, whereas redness relievers should not be used for more than 3–5 days to prevent rebound redness"
+      },
+      {
+        "id": "c",
+        "text": "Both contain corticosteroids"
+      },
+      {
+        "id": "d",
+        "text": "Artificial tears are also used as ear drops"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Redness relievers contain vasoconstrictors that cause rebound vasodilation and dryness when overused."
+  },
+  {
+    "id": 16,
+    "category": "Dermatology, Ophthalmology & Topical Use",
+    "question": "What is the most critical tip to give a patient using a topical antifungal cream (e.g., Clotrimazole/Canesten) to prevent recurrence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stop applying the cream on the exact day the itching stops"
+      },
+      {
+        "id": "b",
+        "text": "Continue applying the cream for 1–2 weeks after symptoms completely disappear and keep the area clean and dry"
+      },
+      {
+        "id": "c",
+        "text": "Use it only once a week"
+      },
+      {
+        "id": "d",
+        "text": "Wash the area with harsh soap and leave it damp"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Stopping too early leaves fungal spores behind, leading to rapid recurrence of the infection."
+  },
+  {
+    "id": 17,
+    "category": "General Counseling & Pharmacy Practice in Jordan",
+    "question": "What is the key counseling advice when dispensing oral iron supplements (e.g., Ferose)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Take with tea or milk to mask the metallic taste"
+      },
+      {
+        "id": "b",
+        "text": "Take on an empty stomach with Vitamin C and avoid tea, coffee, or milk for 2 hours before and after"
+      },
+      {
+        "id": "c",
+        "text": "Always take alongside antacids"
+      },
+      {
+        "id": "d",
+        "text": "Discontinue immediately if stool turns dark"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Vitamin C enhances iron absorption, while caffeine and calcium inhibit it. Dark/black stool is a harmless expected effect."
+  },
+  {
+    "id": 18,
+    "category": "General Counseling & Pharmacy Practice in Jordan",
+    "question": "How should you respond if a patient requests an antibiotic (e.g., Amoxicillin/Augmentin) without a prescription, claiming they are \"used to it\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dispense it immediately to keep the customer happy"
+      },
+      {
+        "id": "b",
+        "text": "Politely refuse and explain that Jordan Food and Drug Administration (JFDA) regulations require a prescription to prevent antibiotic resistance"
+      },
+      {
+        "id": "c",
+        "text": "Sell only half the pack"
+      },
+      {
+        "id": "d",
+        "text": "Substitute a painkiller without informing the patient"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Pharmacies in Jordan must comply with JFDA regulations prohibiting the dispensing of antibiotics without a valid prescription."
+  },
+  {
+    "id": 19,
+    "category": "General Counseling & Pharmacy Practice in Jordan",
+    "question": "For a patient with chronic constipation seeking a laxative, when should fiber (Psyllium) be recommended versus stimulant laxatives (Dulcolax)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stimulants for daily long-term use, fiber for emergencies only"
+      },
+      {
+        "id": "b",
+        "text": "Fiber with increased water intake is safest for long-term use, while stimulants should only be used short-term to avoid laxative dependence"
+      },
+      {
+        "id": "c",
+        "text": "Fiber must never be taken with water"
+      },
+      {
+        "id": "d",
+        "text": "Stimulant laxatives have no side effects with chronic use"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Prolonged use of stimulant laxatives can cause bowel dependency and reduced natural motility."
+  },
+  {
+    "id": 20,
+    "category": "General Counseling & Pharmacy Practice in Jordan",
+    "question": "Which of the following is considered a \"Red Flag\" requiring you to stop OTC dispensing and refer the patient to a physician immediately?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A mild runny nose that started 1 day ago"
+      },
+      {
+        "id": "b",
+        "text": "A mild tension headache relieved by rest"
+      },
+      {
+        "id": "c",
+        "text": "Shortness of breath, chest pain, persistent high fever, or blood in sputum/stool"
+      },
+      {
+        "id": "d",
+        "text": "Mild eye dryness after prolonged screen time"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "These symptoms may indicate serious underlying medical conditions requiring urgent diagnosis and treatment."
+  }
+]
