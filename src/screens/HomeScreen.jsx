@@ -2,7 +2,7 @@ import HeroSentenceSearch from '@/components/home/HeroSentenceSearch';
 import HomeAboutSection from '@/components/home/HomeAboutSection';
 import LatestOpportunitiesList from '@/components/home/LatestOpportunitiesList';
 import AssistantDemoSection from '@/components/home/AssistantDemoSection';
-import ClosingMagneticCta from '@/components/home/ClosingMagneticCta';
+import AboutSection from '@/components/home/AboutSection';
 
 export default function HomeScreen() {
   return (
@@ -11,7 +11,7 @@ export default function HomeScreen() {
       <HomeAboutSection />
       <LatestOpportunitiesList />
       <AssistantDemoSection />
-      <ClosingMagneticCta />
+      <AboutSection />
     </>
   );
 }

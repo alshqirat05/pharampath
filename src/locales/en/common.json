@@ -5,7 +5,7 @@
     "facilities": "Training Facilities",
     "assistant": "Drug Assistant",
     "references": "References",
-    "about": "About",
+    "quizzes": "Quizzes",
     "login": "Sign In",
     "register": "Register",
     "logout": "Sign Out",
@@ -67,13 +67,6 @@
   "disclaimer": {
     "label": "Educational Disclaimer",
     "text": "Educational support only — does not replace professional judgment or verified clinical references."
-  },
-  "closingCta": {
-    "badge": "Begin Your Rotation",
-    "title": "Choose your next pharmacy training placement with confidence",
-    "subtitle": "Filter available placements by city and schedule, or review pharmacology concepts with our study assistant.",
-    "primaryBtn": "Browse Opportunities",
-    "secondaryBtn": "Try Drug Assistant"
   },
   "footer": {
     "description": "An educational platform helping pharmacy students find structured field training and verified drug-information sources.",
@@ -153,6 +146,33 @@
     "subtitle": "Curated official links to national regulatory authorities and evidence-based drug monographs for pharmacy students.",
     "note": "All links below direct you straight to official regulatory and clinical authorities.",
     "visitSource": "Open Official Resource"
+  },
+  "quizzesPage": {
+    "badge": "Pharmacy Knowledge Assessment",
+    "title": "Training Quizzes",
+    "subtitle": "Test your clinical and community pharmacy knowledge across structured training stages.",
+    "stageLabel": "Stage",
+    "questionsCount": "questions",
+    "statusAvailable": "Available",
+    "statusUnavailable": "Currently Unavailable",
+    "statusComingSoon": "Coming Soon",
+    "startQuiz": "Start Quiz",
+    "backToStages": "Back to Stages",
+    "groupProgress": "Group {{current}} of {{total}}",
+    "questionProgress": "Questions {{start}} - {{end}} of {{total}}",
+    "answeredCount": "Answered {{count}} of {{total}}",
+    "checkAnswers": "Check Answers",
+    "answerAllHint": "Answer all 5 questions to enable checking",
+    "nextGroup": "Next",
+    "finishQuiz": "View Final Results",
+    "explanationLabel": "Explanation",
+    "correctBadge": "Correct",
+    "incorrectBadge": "Incorrect",
+    "resultsTitle": "Quiz Results",
+    "resultsSubtitle": "You have completed all Stage 2 questions.",
+    "scoreLabel": "Score",
+    "percentageLabel": "Percentage",
+    "retryQuiz": "Retry Quiz"
   },
   "aboutPage": {
     "badge": "Platform Identity & Vision",
